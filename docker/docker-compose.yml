@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: hossai-portal-backend
+    ports:
+      - "9000:9000"
+    environment:
+      - FLASK_APP=src/main.py
+      - FLASK_RUN_HOST=0.0.0.0
+      - FLASK_RUN_PORT=9000
+    volumes:
+      - ./logs/backend:/app/logs
+    networks:
+      - hossai-network
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: hossai-portal-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_BACKEND_URL=http://localhost:9000
+      - PORT=3000
+    depends_on:
+      - backend
+    networks:
+      - hossai-network
+
+networks:
+  hossai-network:
+    external: true

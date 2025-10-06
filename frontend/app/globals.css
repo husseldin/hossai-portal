@@ -1,0 +1,195 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer base {
+  html {
+    font-family: Inter, system-ui, sans-serif;
+  }
+  :root {
+    /* HossAI Tangerine Theme - Light Mode */
+    --background: 210 40% 98%; /* #f8fafc */
+    --foreground: 215 25% 27%; /* #1e293b */
+    --card: 0 0% 100%; /* #ffffff */
+    --card-foreground: 215 25% 27%; /* #1e293b */
+    --popover: 0 0% 100%; /* #ffffff */
+    --popover-foreground: 215 25% 27%; /* #1e293b */
+    --primary: 38 92% 50%; /* #f59e0b */
+    --primary-foreground: 0 0% 100%; /* #ffffff */
+    --secondary: 210 40% 96%; /* #f1f5f9 */
+    --secondary-foreground: 215 25% 27%; /* #1e293b */
+    --muted: 210 40% 96%; /* #f1f5f9 */
+    --muted-foreground: 215 16% 47%; /* #64748b */
+    --accent: 25 95% 53%; /* #f97316 */
+    --accent-foreground: 0 0% 100%; /* #ffffff */
+    --destructive: 0 84% 60%; /* #ef4444 */
+    --destructive-foreground: 0 0% 100%; /* #ffffff */
+    --border: 214 32% 91%; /* #e2e8f0 */
+    --input: 214 32% 91%; /* #e2e8f0 */
+    --ring: 38 92% 50%; /* #f59e0b */
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --sidebar-background: 222.2 84% 4.9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 20.5 90.2% 48.2%;
+    --sidebar-primary-foreground: 60 9.1% 97.8%;
+    --sidebar-accent: 217.2 32.6% 17.5%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217.2 32.6% 17.5%;
+    --sidebar-ring: 20.5 90.2% 48.2%;
+  }
+  .dark {
+    /* HossAI Tangerine Theme - Dark Mode */
+    --background: 0 0% 12%; /* #1f1f1f */
+    --foreground: 210 40% 90%; /* #e2e8f0 */
+    --card: 0 0% 18%; /* #2d2d2d */
+    --card-foreground: 210 40% 90%; /* #e2e8f0 */
+    --popover: 0 0% 18%; /* #2d2d2d */
+    --popover-foreground: 210 40% 90%; /* #e2e8f0 */
+    --primary: 38 92% 50%; /* #f59e0b */
+    --primary-foreground: 0 0% 100%; /* #ffffff */
+    --secondary: 0 0% 25%; /* #404040 */
+    --secondary-foreground: 210 40% 90%; /* #e2e8f0 */
+    --muted: 0 0% 25%; /* #404040 */
+    --muted-foreground: 215 16% 65%; /* #94a3b8 */
+    --accent: 25 95% 53%; /* #f97316 */
+    --accent-foreground: 0 0% 100%; /* #ffffff */
+    --destructive: 0 84% 60%; /* #ef4444 */
+    --destructive-foreground: 0 0% 100%; /* #ffffff */
+    --border: 0 0% 25%; /* #404040 */
+    --input: 0 0% 25%; /* #404040 */
+    --ring: 38 92% 50%; /* #f59e0b */
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 222.2 84% 4.9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 20.5 90.2% 48.2%;
+    --sidebar-primary-foreground: 60 9.1% 97.8%;
+    --sidebar-accent: 217.2 32.6% 17.5%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217.2 32.6% 17.5%;
+    --sidebar-ring: 20.5 90.2% 48.2%;
+  }
+}
+
+@layer components {
+  /* HossAI Tangerine Theme Components */
+  .bg-gradient-ai {
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+  }
+  .shadow-ai { 
+    box-shadow: 0 0 20px rgba(245,158,11,0.28); 
+  }
+  .shadow-tangerine {
+    box-shadow: 0 0 20px rgba(245,158,11,0.28);
+  }
+  
+      /* 8px Grid System */
+      .grid-8 { @apply grid gap-2; } /* 8px */
+      .grid-16 { @apply grid gap-4; } /* 16px */
+      .grid-24 { @apply grid gap-6; } /* 24px */
+      .grid-32 { @apply grid gap-8; } /* 32px */
+      
+      .space-8 { @apply space-y-2; } /* 8px */
+      .space-16 { @apply space-y-4; } /* 16px */
+      .space-24 { @apply space-y-6; } /* 24px */
+      .space-32 { @apply space-y-8; } /* 32px */
+      
+      /* Layout & Spacing Optimization */
+      .section {
+        margin-bottom: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      
+      .balanced-layout {
+        @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto;
+      }
+  
+  /* HossAI Design Rules */
+  .card-hossai {
+    @apply bg-card rounded-lg shadow-lg border border-border p-6 transition-all duration-200 hover:shadow-xl hover:scale-[1.02];
+  }
+  
+  .input-hossai {
+    @apply rounded-md border border-input bg-background text-foreground px-3 py-2 focus:ring-2 focus:ring-ring focus:border-transparent;
+  }
+  
+  .btn-primary-hossai {
+    @apply bg-gradient-to-r from-primary to-accent text-white font-medium py-2 px-4 rounded-md transition-all duration-300 hover:shadow-lg hover:scale-105 active:scale-95;
+  }
+  
+  .btn-secondary-hossai {
+    @apply bg-secondary text-secondary-foreground font-medium py-2 px-4 rounded-md transition-all duration-300 hover:bg-secondary/80 border border-border;
+  }
+  
+  /* Icon Standardization */
+  .icon-24 {
+    @apply w-6 h-6; /* 24px */
+  }
+  
+  /* Hover Effects */
+  .hover-lift {
+    @apply transition-all duration-300 hover:shadow-lg hover:scale-105;
+  }
+  
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-tangerine;
+  }
+  
+  /* Loading Shimmer */
+  .shimmer {
+    @apply animate-pulse bg-gradient-to-r from-muted via-muted/50 to-muted;
+  }
+  
+  /* Theme Transition */
+  .theme-transition {
+    @apply transition-colors duration-300;
+  }
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+  }
+  
+  .btn-primary {
+    @apply bg-primary hover:bg-primary text-white font-medium py-2 px-4 rounded-md transition-colors;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-100 hover:bg-gray-200 text-gray-900 font-medium py-2 px-4 rounded-md transition-colors;
+  }
+  
+  .status-indicator {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .status-healthy {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .status-degraded {
+    @apply bg-yellow-100 text-yellow-800;
+  }
+  
+  .status-unhealthy {
+    @apply bg-red-100 text-red-800;
+  }
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
